@@ -1,0 +1,26 @@
+#include <stdio.h>
+
+int main() {
+    int mat[10][10];
+    int n, i, j, sum = 0;
+
+    printf("Enter the size of the square matrix (n x n): ");
+    scanf("%d", &n);
+
+    // Input matrix elements
+    printf("Enter elements of the matrix (%dx%d):\n", n, n);
+    for(i = 0; i < n; i++) {
+        for(j = 0; j < n; j++) {
+            scanf("%d", &mat[i][j]);
+        }
+    }
+
+    // Calculate sum of minor diagonal
+    for(i = 0; i < n; i++) {
+        sum += mat[i][n - 1 - i];
+    }
+
+    printf("Sum of minor diagonal elements = %d\n", sum);
+
+    return 0;
+}
